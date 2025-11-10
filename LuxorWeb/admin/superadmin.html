@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Admin | Luxor Control</title>
+  <link rel="stylesheet" href="style-superadmin.css" />
+</head>
+<body class="superadmin-panel">
+  <header class="superadmin-header">
+    <h1>Panel de Control - Super Admin</h1>
+    <button id="logoutBtn">Cerrar Sesión</button>
+  </header>
+
+  <main class="superadmin-content">
+    <section class="superadmin-section">
+      <h2>Gestión de Usuarios</h2>
+      <div id="usuariosContainer"></div>
+      <button onclick="addUsuario()">Agregar Usuario</button>
+    </section>
+
+    <section class="superadmin-section">
+      <h2>Gestión de Contenido Global</h2>
+      <p>Editá los textos visibles en la web pública:</p>
+      <label for="editQuienesSomos">Quiénes Somos</label>
+      <textarea id="editQuienesSomos"></textarea>
+      <label for="editBeneficios">Beneficios</label>
+      <textarea id="editBeneficios"></textarea>
+      <button onclick="saveGlobalContent()">Guardar Cambios</button>
+    </section>
+
+    <section class="superadmin-section">
+      <h2>Control de Apariencia</h2>
+      <p>Colores, logos y estilo general del sitio.</p>
+      <label for="colorPrimario">Color Primario</label>
+      <input type="color" id="colorPrimario" value="#c4a267" />
+      <label for="colorSecundario">Color Secundario</label>
+      <input type="color" id="colorSecundario" value="#004d40" />
+      <label for="logoInput">Logo (PNG)</label>
+      <input type="file" id="logoInput" accept="image/png" />
+      <button onclick="saveAppearance()">Guardar Apariencia</button>
+    </section>
+
+    <section class="superadmin-section">
+      <h2>Historial de Cambios</h2>
+      <div id="logContainer">
+        <p>No hay registros aún.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="superadmin-footer">
+    © 2023–<span id="year"></span> Luxor | Control Total del Sistema
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

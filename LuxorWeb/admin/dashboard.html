@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Administración | Luxor</title>
+  <link rel="stylesheet" href="style-admin.css" />
+</head>
+<body class="admin-panel">
+  <header class="admin-header">
+    <h1>Panel de Administración - Luxor</h1>
+    <button id="logoutBtn">Cerrar Sesión</button>
+  </header>
+
+  <main class="admin-content">
+    <section class="admin-section">
+      <h2>Editar “Quiénes Somos”</h2>
+      <textarea id="editQuienesSomos"></textarea>
+      <button onclick="saveQuienesSomos()">Guardar</button>
+    </section>
+
+    <section class="admin-section">
+      <h2>Editar Beneficios</h2>
+      <div id="beneficiosContainer"></div>
+      <button onclick="addBeneficio()">Agregar Beneficio</button>
+    </section>
+
+    <section class="admin-section">
+      <h2>Gestión de Productos</h2>
+      <div id="productosContainer"></div>
+      <button onclick="addProducto()">Agregar Producto</button>
+    </section>
+  </main>
+
+  <footer class="admin-footer">
+    © 2023–<span id="year"></span> Luxor. Todos los derechos reservados.
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

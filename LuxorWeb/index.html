@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Luxor – Extractos de Hongos Medicinales</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer>
+    function initHome(){
+      // Insertar texto Quiénes Somos
+      document.getElementById("qs-text").textContent = QUIENES_SOMOS.trim();
+
+      // Beneficios
+      const bWrap = document.getElementById("beneficios");
+      BENEFICIOS.forEach(b=>{
+        const div = document.createElement("div");
+        div.className = "benefit-card";
+        div.innerHTML = `<h3>${b.titulo}</h3><p>${b.texto}</p>`;
+        bWrap.appendChild(div);
+      });
+
+      // Mini catálogo (primeros 3 productos)
+      const grid = document.getElementById("mini-productos");
+      PRODUCTOS.slice(0,3).forEach(p=>{
+        const art = document.createElement("article");
+        art.className = "product-card";
+        art.innerHTML = `
+          <img src="${p.imagen}" alt="${p.nombre}">
+          <div class="product-body">
+            <div class="product-name">${p.nombre}</div>
+            <div class="product-desc">${p.descripcion}</div>
+            <div class="product-bottom">
+              <span class="price">$${p.precio}</span>
+              <a class="btn-gold" href="tienda.html">Ver en tienda</a>
+            </div>
+          </div>`;
+        grid.appendChild(art);
+      });
+
+      // Slider simple
+      const sliderImg = document.getElementById("hero-slide-img");
+      const slides = ["images/slider1.jpg","images/slider2.jpg","images/slider3.jpg"];
+      let idx = 0;
+      setInterval(()=>{
+        idx = (idx + 1) % slides.length;
+        sliderImg.src = slides[idx];
+      }, 5000);
+    }
+    document.addEventListener("DOMContentLoaded", initHome);
+  </script>
+</head>
+<body>
+  <a class="whatsapp-float" href="#" id="wa-float">💬</a>
+
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="logo">𓂀</div>
+      <div class="brand">LUXOR</div>
+    </div>
+    <nav class="nav-right">
+      <a href="#quienes">Quiénes somos</a>
+      <a href="#beneficios-sec">Beneficios</a>
+      <a href="#productos-sec">Productos</a>
+      <a class="nav-cta" href="tienda.html">Ir a tienda</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Extractos premium de hongos medicinales</h1>
+        <p>Formulaciones concentradas, procesos cuidados y materia prima seleccionada para un bienestar de largo plazo.</p>
+        <div class="hero-actions">
+          <a class="btn-gold" href="tienda.html">Comprar ahora</a>
+          <a class="btn-ghost" href="#quienes">Conocer Luxor</a>
+        </div>
+      </div>
+      <div class="hero-slider">
+        <img id="hero-slide-img" src="images/slider1.jpg" alt="Luxor productos">
+        <div class="slider-dots">
+          <span class="active"></span><span></span><span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIÉNES SOMOS -->
+    <section id="quienes">
+      <h2 class="section-title">Quiénes somos</h2>
+      <p id="qs-text" class="section-text"></p>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section id="beneficios-sec">
+      <h2 class="section-title">Beneficios de nuestros extractos</h2>
+      <div id="beneficios" class="benefits-grid"></div>
+    </section>
+
+    <!-- MINI CATÁLOGO -->
+    <section id="productos-sec">
+      <h2 class="section-title">Productos destacados</h2>
+      <div id="mini-productos" class="products-grid"></div>
+      <p style="margin-top:12px;">
+        <a class="btn-gold" href="tienda.html">Ver catálogo completo</a>
+      </p>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+      <h2 class="section-title">Contacto</h2>
+      <div class="contact-wrapper">
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Mensaje enviado (demo)');">
+          <label>Nombre</label>
+          <input type="text" required>
+          <label>Correo electrónico</label>
+          <input type="email" required>
+          <label>Mensaje</label>
+          <textarea rows="4" required></textarea>
+          <button type="submit">Enviar mensaje</button>
+        </form>
+        <div class="contact-info">
+          <p>También podés escribirnos directamente por WhatsApp para asesoramiento personalizado.</p>
+          <p><strong>WhatsApp:</strong> +54 9 11 6439-2566</p>
+          <p><strong>Instagram:</strong> @luxor.hongos</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<footer>
+  © 2023–<span id="year"></span> Luxor. Todos los derechos reservados.
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola, quiero más información sobre los productos Luxor.")}`;
+    document.getElementById("wa-float").href = waLink;
+  </script>
+</body>
+</html>

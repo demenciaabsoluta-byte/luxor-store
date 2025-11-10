@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Tienda Luxor – Extractos de Hongos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer>
+    function initTienda(){
+      const grid = document.getElementById("productos-grid");
+      PRODUCTOS.forEach(p=>{
+        const art = document.createElement("article");
+        art.className = "product-card";
+        art.innerHTML = `
+          <img src="${p.imagen}" alt="${p.nombre}">
+          <div class="product-body">
+            <div class="product-name">${p.nombre}</div>
+            <div class="product-desc">${p.descripcion}</div>
+            <div class="product-bottom">
+              <span class="price">$${p.precio}</span>
+              <button class="btn-gold" onclick="comprarProducto(${p.id})">Comprar por WhatsApp</button>
+            </div>
+          </div>`;
+        grid.appendChild(art);
+      });
+    }
+
+    function comprarProducto(id){
+      const p = PRODUCTOS.find(x => x.id === id);
+      if(!p) return;
+      const msg = `Hola! Quiero comprar: ${p.nombre} (Precio: $${p.precio}).`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    }
+
+    document.addEventListener("DOMContentLoaded", initTienda);
+  </script>
+</head>
+<body>
+  <a class="whatsapp-float" href="#" id="wa-float">💬</a>
+
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="logo">𓂀</div>
+      <div class="brand">LUXOR</div>
+    </div>
+    <nav class="nav-right">
+      <a href="index.html">Página principal</a>
+      <span style="margin-left:16px; font-weight:600;">Tienda</span>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h1 class="section-title">Catálogo de productos</h1>
+      <p class="section-text">
+        Elegí el extracto que necesitás y completá la compra por WhatsApp.
+      </p>
+      <div id="productos-grid" class="products-grid"></div>
+    </section>
+  </main>
+
+ <footer>
+  © 2023–<span id="year"></span> Luxor. Todos los derechos reservados.
+</footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola, quiero hacer un pedido en la tienda Luxor.")}`;
+    document.getElementById("wa-float").href = waLink;
+  </script>
+</body>
+</html>
